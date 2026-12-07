@@ -1,6 +1,6 @@
 cask "pomoglass" do
-  version "1.0.0"
-  sha256 "6bc4fc0d30964f88c48d256eeb93a5f0b6406c73a55ca5efe90242d6223f67aa"
+  version "1.0.1"
+  sha256 "483c12fce5f2d3c1323112bb20e02d215a9b89a42abce6c2d9154c80f758b723"
 
   url "https://github.com/keeper24/pomoglass/releases/download/v#{version}/PomoGlass-#{version}.zip"
   name "PomoGlass"
