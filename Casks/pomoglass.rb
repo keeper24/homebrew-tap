@@ -12,15 +12,14 @@ cask "pomoglass" do
     strategy :github_latest
   end
 
-  depends_on macos: ">= :tahoe"
+  depends_on macos: :tahoe
 
   app "PomoGlass.app"
 
   # The app is signed ad hoc, not notarized: drop the quarantine flag so it opens
   # without the "cannot be verified" dialog.
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/PomoGlass.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/PomoGlass.app"]
   end
 
   uninstall quit: "io.github.keeper24.pomoglass"
